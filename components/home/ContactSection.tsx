@@ -59,9 +59,9 @@ export function ContactSection() {
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/15">
                     <Icon className="size-5 text-accent" aria-hidden="true" />
                   </span>
-                  <span className="flex-1">
+                  <span className="min-w-0 flex-1">
                     <span className="block font-mono text-[10px] uppercase tracking-wider text-muted">{label}</span>
-                    <span className="mt-0.5 block font-medium">{value}</span>
+                    <span className="mt-0.5 block break-words font-medium">{value}</span>
                   </span>
                   <ArrowUpRight
                     className="size-5 text-muted transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
