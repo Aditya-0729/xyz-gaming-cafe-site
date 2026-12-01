@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==================================================================
+ * DESIGN TOKENS — COLOURS
+ * Every token becomes a Tailwind utility:
+ *   --color-accent  →  bg-accent, text-accent, border-accent, etc.
+ * ================================================================== */
+@theme {
+  /* Backgrounds */
+  --color-background: #0b0d12; /* Primary background */
+  --color-surface: #151821; /* Secondary background (cards, sections) */
+  --color-surface-elevated: #1c2030; /* Hover / raised cards */
+
+  /* Text */
+  --color-foreground: #f5f5f7; /* Primary text */
+  --color-muted: #9296a3; /* Secondary text */
+
+  /* Accents */
+  --color-accent: #a78bfa; /* Primary accent (violet) */
+  --color-accent-hover: #b9a3fb; /* Accent hover state */
+  --color-silver: #c7cbd4; /* Secondary accent (silver) */
+
+  /* Borders */
+  --color-border: rgb(255 255 255 / 0.08);
+  --color-border-strong: rgb(255 255 255 / 0.16);
+
+  /* Status (used by form validation & notices) */
+  --color-success: #34d399;
+  --color-danger: #f87171;
+
+  /* Radius scale */
+  --radius-card: 1.25rem;
+  --radius-button: 0.75rem;
+
+  /* Easing for transitions */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ==================================================================
+ * DESIGN TOKENS — FONTS
+ * "inline" is required here because these reference CSS variables
+ * that next/font sets at runtime on the <html> element.
+ * ================================================================== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular,
+    monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==================================================================
+ * BASE STYLES
+ * ================================================================== */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Text selection */
+  ::selection {
+    background-color: rgb(167 139 250 / 0.35);
+    color: var(--color-foreground);
+  }
+
+  /* Keyboard focus ring (only shows for keyboard users) */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Subtle dark scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2f3d transparent;
+  }
+
+  /* Images never overflow their containers */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==================================================================
+ * CUSTOM UTILITIES
+ * ================================================================== */
+
+/* Violet-to-silver gradient text for key headline words */
+@utility text-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-silver) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft accent glow behind hero / featured sections (not neon) */
+@utility bg-accent-glow {
+  background-image: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    rgb(167 139 250 / 0.14) 0%,
+    transparent 70%
+  );
+}
+
+/* ==================================================================
+ * ACCESSIBILITY — REDUCED MOTION
+ * ================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
