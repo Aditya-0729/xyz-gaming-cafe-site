@@ -9,6 +9,11 @@ import { cn } from "@/lib/utils";
 export type HeroSlide = {
   src: string;
   alt: string;
+  /**
+   * Which part of the image stays visible when cropped.
+   * Examples: "center", "top", "70% center", "right 30%". Default: "center"
+   */
+  position?: string;
 };
 
 type HeroSlideshowProps = {
@@ -22,7 +27,6 @@ export function HeroSlideshow({ slides, interval = 6000 }: HeroSlideshowProps) {
   const prefersReducedMotion = useReducedMotion();
   const canRotate = !prefersReducedMotion && slides.length > 1;
 
-  // Auto-advance. Depends on `active`, so clicking a dot restarts the timer.
   useEffect(() => {
     if (!canRotate) return;
     const timer = window.setTimeout(() => {
@@ -47,11 +51,11 @@ export function HeroSlideshow({ slides, interval = 6000 }: HeroSlideshowProps) {
               priority={index === 0}
               sizes="100vw"
               className={cn(
-                "object-cover object-center",
-                isActive ? "scale-105 opacity-100" : "scale-100 opacity-0",
+                "object-cover",
+                isActive ? "scale-[1.02] opacity-100" : "scale-100 opacity-0",
               )}
               style={{
-                // Fast crossfade, slow zoom — the zoom runs across the whole slide.
+                objectPosition: slide.position ?? "center",
                 transition: `opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1), transform ${interval + 1500}ms linear`,
               }}
             />
@@ -81,9 +85,7 @@ export function HeroSlideshow({ slides, interval = 6000 }: HeroSlideshowProps) {
                 <span
                   className={cn(
                     "block h-1 rounded-full transition-all duration-500 ease-[var(--ease-premium)]",
-                    isActive
-                      ? "w-8 bg-accent"
-                      : "w-3 bg-white/30 group-hover:bg-white/60",
+                    isActive ? "w-8 bg-accent" : "w-3 bg-white/30 group-hover:bg-white/60",
                   )}
                 />
               </button>

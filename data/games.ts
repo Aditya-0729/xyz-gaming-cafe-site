@@ -43,13 +43,13 @@ export const games: Game[] = [
     popular: true,
   },
   {
-    id: "gta-v",
-    title: "GTA V",
+    id: "gta-6",
+    title: "GTA VI",
     genre: "Open World",
     platforms: ["PC", "PS5"],
     mode: "Single-player & Online",
     description: "Explore Los Santos in story mode or team up with friends in GTA Online.",
-    cover: "/images/games/gta-v.jpg",
+    cover: "/images/games/gta-6.jpg",
     popular: true,
   },
   {

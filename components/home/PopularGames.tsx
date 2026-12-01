@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FitImage } from "@/components/ui/FitImage";
 import { ArrowRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/Badge";
@@ -34,12 +34,11 @@ export function PopularGames() {
           {popular.map((game, index) => (
             <Reveal as="li" key={game.id} delay={index * 0.06} className="group">
               <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
-                <Image
+                <FitImage
                   src={game.cover}
                   alt={`${game.title} cover art`}
-                  fill
                   sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
-                  className="object-cover transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-105"
+                  imageClassName="transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-1 bg-gradient-to-t from-background/90 to-transparent p-3 pt-10">
                   {game.platforms.map((platform) => (
